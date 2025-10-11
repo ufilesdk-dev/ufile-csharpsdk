@@ -7,6 +7,7 @@
     <OutputType>Exe</OutputType>
     <RootNamespace>UFileCSharpSDK</RootNamespace>
     <AssemblyName>UFile-CSharpSDK</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
     <DebugSymbols>true</DebugSymbols>
@@ -38,6 +39,16 @@
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Web" />
     <Reference Include="System.XML" />
+    <Reference Include="System.Net.Http">
+      <HintPath>..\packages\Microsoft.Net.Http.2.2.29\lib\net40\System.Net.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Extensions">
+      <HintPath>..\packages\Microsoft.Net.Http.2.2.29\lib\net40\System.Net.Http.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Primitives">
+      <HintPath>..\packages\Microsoft.Net.Http.2.2.29\lib\net40\System.Net.Http.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
@@ -46,9 +57,12 @@
     <Compile Include="Proxy\Proxy.cs" />
     <Compile Include="Utils\UfileError.cs" />
     <Compile Include="Utils\Utils.cs" />
+    <Compile Include="Utils\HttpClientUtils.cs" />
     <Compile Include="Http\Http.cs" />
+    <Compile Include="Http\HttpClientManager.cs" />
     <Compile Include="Digest\Digest.cs" />
     <Compile Include="Utils\MimeTypeMap.cs" />
+    <Compile Include="Utils\Base64.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <ItemGroup>
